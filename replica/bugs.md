@@ -4,8 +4,8 @@ This register distinguishes source-observed risks/reports from reproduced defect
 
 | ID | Severity candidate | Finding | Evidence | Status |
 |---|---|---|---|---|
-| BUG-001 | Security / high pending reproduction | Caller-controlled provider header can select a provider on the auth-proxy credential GET/refresh path before the grant-provider mismatch check | Source inspection; upstream #2633; fork Issue #2 | Open; regression test required |
-| BUG-002 | Security / high pending reproduction | HTTP proxy parses malformed Content-Length as zero and may forward framing headers it does not implement | Source inspection; upstream #2631; fork Issue #2 | Open; regression test required |
+| BUG-001 | Security / high pending CI | Caller-controlled provider header could select a provider outside the signed grant on auth-proxy credential GET/refresh paths. Regression tests now cover cross-provider denial, no-header primary selection and same-provider alternate slots. | Source baseline and new regression tests in the working branch; upstream #2633; fork Issue #2 | Patch committed; CI not yet run |
+| BUG-002 | Security / high pending CI | HTTP proxy previously accepted malformed/duplicate Content-Length, forwarded Transfer-Encoding and had no body-size bound. Added strict framing rejection, header/body bounds and tests asserting rejected traffic never connects upstream. | Source baseline and new regression tests in the working branch; upstream #2631; fork Issue #2 | Patch committed; CI not yet run |
 | BUG-003 | Reliability / medium | OpenAI OAuth exhaustion heuristic treats all windows >=99% as exhausted without hard-limit evidence | Source inspection; upstream #2657; fork Issue #1 | Open; boundary test required |
 | BUG-004 | UX / medium | A dead OpenAI-compatible profile can produce generic errors blaming providers not configured | upstream #2655 | Open; fetch source and reproduce |
 | RISK-005 | Privacy / medium, product decision | Anonymous usage telemetry is enabled by default; transcript and OAuth-email telemetry are separate opt-ins | TELEMETRY.md and telemetry-core | Review consent UX; not a confirmed data leak |
