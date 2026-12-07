@@ -17,6 +17,7 @@
 - Committed the Replica work programme in `ca2a8b1a20ea66f9856109361f14d30d106de736`.
 - Created fork Issues #1 (quota) and #2 (auth proxy).
 - Implemented auth proxy provider-family binding, strict HTTP/1 framing validation, bounded request reads, hop-by-hop header stripping and canary regression tests in `7f6ed0e3b215f96c1183c1b631e4f60956ce20a8`.
+- Independent review found a follow-on resource-exhaustion risk: unauthenticated request bodies were read before grant verification. Fixed this in `a3373db7340116967b440b305d9816b664392442` by verifying grants before body reads/allocations (the existing local summary route remains unchanged) and adding a socket-level regression test.
 - Opened clean upstream draft PR #2658 from `fix/auth-proxy-grant-framing-2026-12-07`; the branch contains only `auth_proxy.rs`.
 - Implemented authoritative quota exhaustion semantics and 98.9/99/99.9/100% boundary tests in `a949ca8c659b29a38e85466cf6552ecdf1c23b50`.
 - Opened clean upstream draft PR #2661 from `fix/openai-quota-authorization-2026-12-07`; the branch contains only the three usage implementation/test files.
