@@ -1,0 +1,23 @@
+{
+  "_about": "JCode-specific themes for future public feedback analysis. Reviews.csv currently contains only a tiny sample, so all themes remain directional and thin.",
+  "request_patterns": [
+    "\\bi wish\\b",
+    "\\bplease add\\b",
+    "\\bwould be (nice|great|good|helpful)\\b",
+    "\\bwould love\\b",
+    "\\bno way to\\b",
+    "\\bthere'?s no (way|option)\\b",
+    "\\b(can'?t|cannot|unable to)\\b",
+    "\\bmissing\\b",
+    "\\bfeature request\\b"
+  ],
+  "themes": [
+    {"id":"cost","label":"Inference cost and quotas","kind":"complaint","patterns":["\\bcost\\b","\\bexpensive\\b","\\bjustify the cost\\b","\\bpricing\\b","\\bquota\\b","\\bbilling\\b"]},
+    {"id":"orchestration","label":"Managing many sessions/workers","kind":"complaint","patterns":["\\bfollow the output\\b","\\btoo many sessions\\b","\\bparallel\\b","\\bworkers\\b","\\boverwhelm\\b"]},
+    {"id":"permissions","label":"Permission friction","kind":"complaint","patterns":["\\bstop every\\b","\\bevery action\\b","\\bpermission\\b","\\bapproval\\b"]},
+    {"id":"privacy","label":"Telemetry and trust","kind":"complaint","patterns":["\\btelemetry\\b","\\btracking\\b","\\bprivacy\\b","\\bon by default\\b"]},
+    {"id":"performance","label":"Memory and responsiveness","kind":"complaint","patterns":["\\blow ram\\b","\\blow memory\\b","\\bfast\\b","\\bslow\\b","\\blag\\b"]},
+    {"id":"local","label":"Local and offline model setup","kind":"request","patterns":["\\bollama\\b","\\blocal model\\b","\\boffline\\b","\\blm studio\\b"]},
+    {"id":"compatibility","label":"Provider, model and extension compatibility","kind":"request","patterns":["\\bprovider\\b","\\bmodel picker\\b","\\bextensions?\\b","\\bmcp\\b","\\bcompatible\\b"]}
+  ]
+}
