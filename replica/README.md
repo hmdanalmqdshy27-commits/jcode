@@ -6,7 +6,7 @@ Working fork: `hmdanalmqdshy27-commits/jcode`
 Working branch: `work/replica-jcode-evolution-2026-12-07`
 Upstream baseline: `ac93e870127dbe67ce4583a62c7759156e264656`
 Replica source: `Jakeschincariol/replica-skill@77c9436`
-Status: evidence-backed initial audit; implementation work not yet merged.
+Status: evidence-backed audit; two scoped source patches are committed in the fork and represented by separate upstream draft PRs; tests await maintainer-approved CI.
 
 ## Mission
 
@@ -28,14 +28,14 @@ Improve JCode itself using all eleven Replica disciplines. Preserve the upstream
 |---|---|---|
 | Recon | Workspace, CLI/TUI/Desktop surfaces, flows, provider paths, public docs, open issues and risk inventory | Initial evidence collected; deeper coverage remains |
 | Entrepreneur | Public user feedback, GitHub requests, cost and usability gaps; no fabricated review counts | Small, explicitly thin sample |
-| Architect | Preserve Rust crate boundaries; choose narrow vertical slices and record trade-offs | Initial architecture map |
+| Architect | Preserve Rust crate boundaries; choose narrow vertical slices and record trade-offs | Initial architecture map and vertical-slice decisions |
 | Design | CLI/TUI states, themes, keyboard flow, terminal-cell layout, accessibility | Inventory started; no palette changes |
-| Build | Scoped source changes in existing crates, issue-linked commits | Not started |
-| Backend | Provider auth, credential vault, local inference and HTTP boundaries | Security review identified concrete risks |
-| Test | Rust unit/integration tests, CI gates, security regressions | Plan drafted; no new test has run |
-| Diff | Compare planned outcomes with actual branch changes and evidence | Baseline recorded; no implementation delta |
+| Build | Scoped source changes in existing crates, issue-linked commits | Two patches committed in fork; separate draft PRs opened |
+| Backend | Provider auth, credential vault, local inference and HTTP boundaries | Auth-proxy scope patch committed; security tests added |
+| Test | Rust unit/integration tests, CI gates, security regressions | Regression tests added; not run; CI runs are held for maintainer approval |
+| Diff | Compare planned outcomes with actual branch changes and evidence | Two isolated one-commit PR branches; no source tests proven yet |
 | Brand | Preserve JCode name and identity; MIT and third-party notice audit | Policy set; detailed audit pending |
-| Launch | Contribution-quality PR and release notes, not a separate product launch | Not started |
+| Launch | Contribution-quality PR and release notes, not a separate product launch | Two upstream draft PRs, awaiting CI approval |
 | Deploy | Preflight only; no live deploy, release publication or infra mutation | Blocked/not applicable without explicit release scope |
 
 ## First scoped work items
@@ -43,7 +43,7 @@ Improve JCode itself using all eleven Replica disciplines. Preserve the upstream
 - [Issue #1](https://github.com/hmdanalmqdshy27-commits/jcode/issues/1): correct OpenAI OAuth exhaustion at a rounded 99% when no authoritative hard limit is reported.
 - [Issue #2](https://github.com/hmdanalmqdshy27-commits/jcode/issues/2): bind auth-proxy credential retrieval/refresh to the signed provider and reject ambiguous HTTP request framing.
 
-These are proposed fixes based on current source inspection; each still needs regression tests before it can be called reproduced or fixed.
+Two scoped patches have since been committed to the working fork and submitted as separate upstream draft PRs. The regression tests are present in source but remain unexecuted pending maintainer approval of GitHub Actions; neither issue is marked fixed.
 
 ## What “free” means here
 
@@ -66,4 +66,4 @@ A “free” price must be source-backed, time-stamped, scoped to the account/mo
 
 ## Immediate next step
 
-Complete the detailed recon and source/market map, then execute issue #2 security tests and patch first, followed by issue #1 quota-boundary tests. In parallel, complete the free-first/local-inference audit without adding a paid dependency.
+Obtain maintainer approval for the fork-originated workflow runs on [PR #2658](https://github.com/1jehuang/jcode/pull/2658) and [PR #2661](https://github.com/1jehuang/jcode/pull/2661), then resolve any CI feedback before moving either PR out of draft. Continue the free-first/local-inference audit and the next evidence-backed issue (#2655 provider error attribution) without adding a paid dependency.

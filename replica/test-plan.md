@@ -1,7 +1,7 @@
 # Test plan — JCode evolution
 
 Baseline: `ac93e870127dbe67ce4583a62c7759156e264656`
-Status: planned; no new tests run in this fork yet.
+Status: test plan and regression tests are committed; no new tests have run yet. The available execution container has no cargo or rustc. GitHub Actions for upstream draft PRs #2658 and #2661 were created but are currently action_required with no jobs because the fork workflows await maintainer approval.
 
 ## Required repository gates
 
@@ -55,6 +55,15 @@ Do not treat `cargo build` alone as proof. Follow the repository instructions fo
 - TUI: all changed chrome at narrow and wide widths; verify display-cell truncation.
 - Swarm: worker cancellation, join, conflict, usage aggregation, and no unapproved paid overage.
 - Telemetry: opt-out blocks every ordinary category; full transcript and connected-account email remain separately opt-in.
+
+## Execution record — 2026-12-07
+
+| Work item | Source commit | Test status | CI state | Evidence |
+|---|---|---|---|---|
+| Auth proxy provider binding and HTTP framing | `7f6ed0e3b215f96c1183c1b631e4f60956ce20a8` | Added; not executed | Upstream PR #2658 is `action_required`; no jobs scheduled | https://github.com/1jehuang/jcode/pull/2658 |
+| OpenAI quota exhaustion | `a949ca8c659b29a38e85466cf6552ecdf1c23b50` | Added; not executed | Upstream PR #2661 is `action_required`; no jobs scheduled | https://github.com/1jehuang/jcode/pull/2661 |
+
+The source changes above were also copied, without the Replica docs, to clean one-commit PR branches based directly on the pinned upstream baseline. The contributor cannot approve these fork-originated workflows; a maintainer with write access must approve them. Do not record a test as passing until a real job result is available.
 
 ## Result record
 
