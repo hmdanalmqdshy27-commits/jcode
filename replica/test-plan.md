@@ -30,6 +30,7 @@ Do not treat `cargo build` alone as proof. Follow the repository instructions fo
 | SEC-08 | Negative | Body exceeds configured hard limit | 413/close; no allocation proportional to attacker size |
 | SEC-09 | Regression | Valid zero-length and bounded body request | Existing valid request still proxies |
 | SEC-10 | Isolation | Concurrent requests with two tenants and different provider canaries | No cross-tenant or cross-provider leak |
+| SEC-11 | Resource gate | Missing/invalid grant with a declared non-empty Content-Length but no body bytes sent | Immediate 403 before body read/allocation; no upstream connection |
 
 ## Issue #1 — OpenAI usage exhaustion
 
